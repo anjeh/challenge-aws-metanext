@@ -1,5 +1,5 @@
 variable "aws_region" {
-  description = "Challenge region"
+  description = "Région autorisée pour le challenge"
   type        = string
   default     = "eu-west-3"
   validation {
@@ -8,17 +8,17 @@ variable "aws_region" {
   }
 }
 variable "project_name" {
-  description = "Prefix for AWS resource names"
+  description = "Préfixe de nommage des ressources AWS"
   type        = string
   default     = "cloudcraft"
 }
 variable "container_image" {
-  description = "Public image URI or an ECR image URI. Replace the default nginx demo with your application image."
+  description = "Image publique ou URI ECR ; remplacer la démonstration Nginx par votre application."
   type        = string
   default     = "public.ecr.aws/docker/library/nginx:stable-alpine"
 }
 variable "container_port" {
-  description = "HTTP port exposed by the container"
+  description = "Port HTTP exposé par le conteneur"
   type        = number
   default     = 80
 }
@@ -36,34 +36,76 @@ variable "desired_count" {
 }
 
 variable "db_multi_az" {
-  description = "Enable RDS standby in second AZ (higher cost, recommended for end-to-end AZ resilience)"
+  description = "Active un RDS standby dans une autre AZ ; plus coûteux mais recommandé pour la résilience."
   type        = bool
   default     = true
 }
 variable "max_tasks" {
-  description = "ECS autoscaling upper bound"
+  description = "Nombre maximal de tâches ECS en Auto Scaling"
   type        = number
   default     = 4
 }
 variable "budget_email" {
-  description = "Email to receive AWS budget warning. Empty string disables budget creation."
+  description = "Email pour les alertes AWS Budget ; vide pour désactiver."
   type        = string
   default     = ""
 }
 variable "monthly_budget_usd" {
-  description = "Monthly AWS cost budget threshold in USD"
+  description = "Budget mensuel AWS en USD"
   type        = number
   default     = 100
 }
 
 variable "app_db_secret_arn" {
-  description = "Optional existing Secrets Manager secret ARN with JSON username/password for an app-specific RDS user. Empty disables ECS credential injection. Never use the RDS master account."
+  description = "ARN du secret applicatif Secrets Manager (JSON username/password). Vide : aucune injection ; ne pas utiliser l’administrateur RDS."
   type        = string
   default     = ""
 }
 
 variable "enable_app" {
-  description = "Stage 1 (false): create AWS foundation without ECS tasks. Stage 2 (true): deploy app after image, DB schema/user, and optional secrets are ready."
+  description = "Phase 1 (false) : socle sans tâches ECS. Phase 2 (true) : démarrer ECS après préparation image, schéma SQL et secrets."
   type        = bool
   default     = false
+}
+
+variable "cpu_target_percent" {
+  description = "Cible CPU moyenne ECS en pourcentage pour Target Tracking"
+  type        = number
+  default     = 60
+  validation {
+    condition     = var.cpu_target_percent > 0 && var.cpu_target_percent <= 100
+    error_message = "cpu_target_percent must be between 0 (exclusive) and 100."
+  }
+}
+
+variable "memory_target_percent" {
+  description = "Cible mémoire moyenne ECS en pourcentage pour Target Tracking"
+  type        = number
+  default     = 70
+  validation {
+    condition     = var.memory_target_percent > 0 && var.memory_target_percent <= 100
+    error_message = "memory_target_percent must be between 0 (exclusive) and 100."
+  }
+}
+
+variable "alert_email" {
+  description = "Email optionnel pour les alarmes CloudWatch via SNS ; confirmer la souscription reçue."
+  type        = string
+  default     = ""
+}
+
+variable "rds_low_storage_bytes" {
+  description = "Alerte si l’espace libre RDS descend sous cette valeur en octets (2 Gio par défaut)."
+  type        = number
+  default     = 2147483648
+}
+
+variable "cloudtrail_retention_days" {
+  description = "Durée de conservation des journaux CloudTrail dans S3, en jours."
+  type        = number
+  default     = 90
+  validation {
+    condition     = var.cloudtrail_retention_days >= 30
+    error_message = "Prévoir au moins 30 jours de conservation."
+  }
 }

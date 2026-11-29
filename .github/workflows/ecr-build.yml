@@ -1,6 +1,6 @@
 # Manual optional pipeline. Requires application Dockerfile at repository root.
 # This workflow only pushes the image; it never applies Terraform.
-name: Build and push ECR image
+name: Construire et publier une image ECR
 
 on:
   workflow_dispatch:
@@ -19,15 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure AWS via OIDC
+      - name: Configurer AWS avec OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_GITHUB_ECR_ROLE_ARN }}
           aws-region: eu-west-3
-      - name: Login to ECR
+      - name: Se connecter à ECR
         id: login
         uses: aws-actions/amazon-ecr-login@v2
-      - name: Build and push
+      - name: Construire et publier
         env:
           REGISTRY: ${{ steps.login.outputs.registry }}
           IMAGE_TAG: ${{ inputs.tag }}

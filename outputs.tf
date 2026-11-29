@@ -37,3 +37,23 @@ output "alb_dns_name" {
   value       = aws_lb.main.dns_name
   description = "Created during foundation stage; does not serve an application until enable_app=true"
 }
+
+output "alerts_sns_topic_arn" {
+  value       = aws_sns_topic.alerts.arn
+  description = "Associate with Amazon Q Developer in chat applications for Teams or Slack notifications"
+}
+
+output "cloudtrail_name" {
+  description = "Nom du trail d'audit régional."
+  value       = aws_cloudtrail.audit.name
+}
+
+output "cloudtrail_bucket_name" {
+  description = "Bucket privé de conservation des journaux CloudTrail."
+  value       = aws_s3_bucket.cloudtrail.id
+}
+
+output "cloudtrail_kms_key_arn" {
+  description = "Clé KMS de chiffrement des journaux CloudTrail."
+  value       = aws_kms_key.cloudtrail.arn
+}
