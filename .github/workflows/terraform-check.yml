@@ -1,4 +1,4 @@
-name: Terraform checks
+name: Vérifications Terraform
 
 on:
   pull_request:
@@ -21,9 +21,9 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.11.4"
-      - name: Check formatting
+      - name: Vérifier le format
         run: terraform fmt -check -recursive
-      - name: Initialize without remote state
+      - name: Initialiser sans backend distant
         run: terraform init -backend=false -input=false
-      - name: Validate configuration
+      - name: Valider la configuration
         run: terraform validate

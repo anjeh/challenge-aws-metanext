@@ -26,3 +26,8 @@
 
 ## Submission reminders
 Required by organizers: a draw.io AWS-icon architecture diagram, a live site URL, and a short decision document. A successful DR drill is not claimed, because other-region deployments are prohibited by the challenge.
+
+
+### Operational monitoring and scaling (v1 update)
+
+ECS target tracking covers CPU and memory (2–4 tasks). CloudWatch custom alarms monitor ALB unhealthy targets, ECS CPU/memory and RDS free storage, notifying an SNS topic. Email is opt-in and requires subscription confirmation; Microsoft Teams/Slack delivery can be wired manually through Amazon Q Developer in chat applications. These features improve observability without adding always-running application resources.
