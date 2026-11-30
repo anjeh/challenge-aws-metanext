@@ -6,28 +6,9 @@ Infrastructure AWS en **Terraform**, région **eu-west-3 (Paris)**, deux zones d
 
 ## Architecture
 
-```text
-                              Internet
-                                 |
-                          Internet Gateway
-                                 |
-                   ALB public (AZ a + AZ b)
-                                 |
-                    +------------+------------+
-                    |                         |
-              ECS Fargate (a)           ECS Fargate (b)
-               subnet privé              subnet privé
-                    |                         |
-                    +-----------+-------------+
-                                |
-                  RDS PostgreSQL (subnets isolés)
-                      Multi-AZ primary + standby
+![Architecture AWS](docs/Architecture_TAL_Craftsmen.png)
 
-       Sortie Internet ECS : NAT Gateway régional (2 AZ actives)
-       Logs applicatifs : CloudWatch Logs
-       Audit API AWS : CloudTrail -> S3 privé chiffré KMS
-       Alertes : CloudWatch Alarms -> SNS -> email (Teams/Slack optionnel)
-```
+[📐 Consulter et modifier le schéma Draw.io](docs/Architecture_TAL_Craftsmen.drawio)
 
 **Important :** ce schéma est conceptuel. L'ALB est réparti sur les subnets publics ; les instances RDS sont placées dans le DB subnet group privé. Les subnets de la base n'ont aucune route Internet.
 
